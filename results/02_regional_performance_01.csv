@@ -1,0 +1,5 @@
+region_name,country,total_orders,unique_customers,total_sales,total_profit,avg_order_value,profit_margin_pct
+West,United States,191,23,32505.93,4064.30,170.19,12.50
+South,United States,138,18,23697.01,3375.90,171.72,14.25
+North,United States,91,12,20265.36,1964.82,222.70,9.70
+East,United States,121,18,19944.52,2130.70,164.83,10.68

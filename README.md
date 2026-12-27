@@ -1,143 +1,166 @@
-# 📊 SQL Sales Analysis Portfolio Project
+# SQL Sales Analysis
 
-An end-to-end **SQL-based sales data analysis** project designed for a data analyst portfolio. Includes database schema (DDL), sample data, and 6 analytical query modules covering KPIs, regional performance, product analysis, customer segmentation, shipping metrics, and advanced window functions.
+A PostgreSQL portfolio project that models a small sales database and answers 23 business questions with joins, CTEs, window functions and cohort analysis.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/SQL-PostgreSQL-blue?style=for-the-badge&logo=postgresql" />
-  <img src="https://img.shields.io/badge/Analysis-Data%20Analysis-green?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Level-Intermediate-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
-</p>
+Every SQL file in this repository was executed end to end against PostgreSQL 16.4. The result sets in [`results/`](results/) are the unedited outputs, and [`results/verification.md`](results/verification.md) records the run.
+
+> **Data note:** the dataset is **synthetic**, generated deterministically by [`scripts/generate_sample_data.py`](scripts/generate_sample_data.py) with seed 42. It is designed to exercise every query (multi-item orders, four ship modes, order statuses, repeat customers, inactive customers, loss-making products) and is **not** a real company's sales data.
 
 ---
 
-## 📖 Project Overview
+## Project at a glance
 
-This project demonstrates practical SQL skills for sales analysis using a realistic e-commerce dataset. It covers:
-
-- **Database Design**: Normalized schema with 5 core tables (regions, customers, products, orders, order_items)
-- **KPI Dashboard Queries**: Total sales, profit, orders, customers, profit margin, AOV
-- **Time-Series Analysis**: Monthly trends, MoM growth, running totals, moving averages
-- **Regional Performance**: Sales/profit by region, quartile ranking, monthly regional trends
-- **Product Analysis**: Category performance, top products, loss leaders, discount impact
-- **Customer Segmentation**: Segment analysis, CLV, top customers, at-risk customer identification
-- **Shipping Analysis**: Ship mode performance, delivery delays, average shipping days
-- **Advanced SQL**: CTEs, window functions (RANK, DENSE_RANK, NTILE, running totals, moving averages), cohort analysis
+| | |
+|---|---|
+| Database | PostgreSQL 13+ (verified on 16.4) |
+| Tables | 5: `regions`, `customers`, `products`, `orders`, `order_items` |
+| Sample data | 4 regions, 72 customers, 30 products, 600 orders, 1,122 order items |
+| Period | 2023-01-02 to 2024-12-28 (24 months) |
+| SQL statements | 23 across 6 query files — all verified |
+| Revenue definition | `SUM(order_items.sales)` on `Completed` orders only |
 
 ---
 
-## 🗂️ Repository Structure
+## Quick start
 
-```
-sql-sales-analysis/
-│
-├── schema.sql                  # Database DDL (CREATE TABLE, indexes, constraints)
-├── sample_data.csv             # Sample sales data (15 records for testing)
-├── requirements.txt            # Python dependencies (optional analysis scripts)
-├── .gitignore
-├── README.md
-│
-├── queries/
-│   ├── 01_sales_overview.sql           # KPIs, monthly trends, ship mode summary
-│   ├── 02_regional_performance.sql     # Regional sales/profit, ranking, trends
-│   ├── 03_product_performance.sql      # Category performance, top products, loss leaders
-│   ├── 04_customer_analysis.sql        # Segments, CLV, top customers, at-risk
-│   ├── 05_shipping_analysis.sql        # Ship mode performance, delays
-│   └── 06_advanced_queries.sql         # Window functions, CTEs, cohort analysis
-│
-└── analysis/                     # Optional: Python scripts for EDA/visualization
-    └── .gitkeep
-```
-
----
-
-## 🚀 Getting Started
-
-### 1. Set Up the Database (PostgreSQL)
+Requirements: PostgreSQL 13+ and Python 3.10+ with `psycopg2-binary` (see `requirements.txt`).
 
 ```bash
-# Connect to your PostgreSQL instance
-psql -U postgres -d your_database
+python -m pip install -r requirements.txt
 
-# Create the schema
+# Point these at a database where it is safe to drop/recreate the five project tables
+export PGHOST=localhost PGPORT=5432 PGUSER=postgres PGPASSWORD=your_password PGDATABASE=postgres
+
+python scripts/run_analysis.py
+```
+
+`scripts/run_analysis.py` applies `schema.sql`, loads the five CSVs in `sample_data/` with `COPY`, runs every statement in `queries/*.sql`, and rewrites `results/`.
+
+On Windows PowerShell, set the variables with `$env:PGHOST = "localhost"` etc.; the defaults are `localhost:5432`, user `postgres`, database `postgres`.
+
+### Manual `psql` route
+
+```sql
 \i schema.sql
-
-# Load sample data (optional)
-\copy orders FROM 'sample_data.csv' DELIMITER ',' CSV HEADER;
+\copy regions     FROM 'sample_data/regions.csv'     WITH (FORMAT csv, HEADER true)
+\copy customers   FROM 'sample_data/customers.csv'   WITH (FORMAT csv, HEADER true)
+\copy products    FROM 'sample_data/products.csv'    WITH (FORMAT csv, HEADER true)
+\copy orders      FROM 'sample_data/orders.csv'      WITH (FORMAT csv, HEADER true)
+\copy order_items FROM 'sample_data/order_items.csv' WITH (FORMAT csv, HEADER true)
+\i queries/01_sales_overview.sql
 ```
 
-### 2. Run the Analysis Queries
+The load order matters because of the foreign keys. `sample_data/` is already generated and committed; to rebuild it identically run `python scripts/generate_sample_data.py`.
 
-Each query file in `queries/` is self-contained. Run them individually:
+---
 
-```bash
-psql -U postgres -d your_database -f queries/01_sales_overview.sql
-psql -U postgres -d your_database -f queries/02_regional_performance.sql
-# ... and so on
+## Repository layout
+
+```text
+sql-sales-analysis/
+├── schema.sql                       # DDL: tables, constraints, generated columns, indexes
+├── queries/
+│   ├── 01_sales_overview.sql        # KPIs, 12-month trend, ship mode summary
+│   ├── 02_regional_performance.sql  # Region sales/profit, ranking, 6-month regional trend
+│   ├── 03_product_performance.sql   # Category performance, top 15, loss leaders, discounts
+│   ├── 04_customer_analysis.sql     # Segments, CLV, top 10 customers, at-risk customers
+│   ├── 05_shipping_analysis.sql     # Ship mode performance, status mix, slow orders
+│   └── 06_advanced_queries.sql      # Running total, moving average, ranks, cohorts, order size
+├── sample_data/                     # regions, customers, products, orders, order_items CSV
+├── scripts/
+│   ├── generate_sample_data.py      # Deterministic synthetic data generator (seed 42)
+│   └── run_analysis.py              # One-command schema + load + execute + export
+├── results/                         # 23 executed result CSVs + verification.md
+├── requirements.txt
+├── LICENSE                          # MIT
+└── README.md
 ```
 
-### 3. Python Analysis (Optional)
+---
 
-Install dependencies and run exploratory analysis:
+## Data model
 
-```bash
-pip install -r requirements.txt
-python analysis/explore_sales.py
-```
+| Table | Grain | Key columns |
+|---|---|---|
+| `regions` | one row per region | `region_id`, `region_name`, `country` |
+| `customers` | one row per customer | `customer_id`, `region_id`, `segment` (`Consumer`, `Corporate`, `Home Office`) |
+| `products` | one row per product | `product_id`, `category`, `sub_category`, `unit_price`, `cost` |
+| `orders` | one row per order | `order_id`, `customer_id`, `region_id`, `order_date`, `ship_date`, `ship_mode`, `order_status` |
+| `order_items` | one row per line item | `order_id`, `product_id`, `quantity`, `list_price`, `unit_cost`, `discount`, generated `sales` and `profit` |
+
+`order_items.sales` is a stored generated column: `ROUND(quantity * list_price * (1 - discount), 2)`.
+`order_items.profit` is `ROUND(quantity * list_price * (1 - discount) - quantity * unit_cost, 2)`.
+
+Constraints enforce positive quantities, valid segments/categories/ship modes/statuses, discounts between 0 and 1, and `ship_date >= order_date`.
 
 ---
 
-## 🔍 Sample Queries Included
+## Query modules
 
-| File | What It Answers |
-|------|-----------------|
-| `01_sales_overview.sql` | Total sales, profit, orders, MoM growth, AOV by ship mode |
-| `02_regional_performance.sql` | Sales by region/country, ranking, quartiles, monthly regional trends |
-| `03_product_performance.sql` | Category performance, top 15 products, loss leaders, discount impact |
-| `04_customer_analysis.sql` | Segment analysis, customer lifetime value (CLV), top customers, at-risk customers |
-| `05_shipping_analysis.sql` | Ship mode performance, average delivery days, delayed orders |
-| `06_advanced_queries.sql` | Running totals, 3-month moving average, product ranking within category, customer cohorts, order size buckets |
+| File | Statements | Questions answered |
+|---|---:|---|
+| `01_sales_overview.sql` | 3 | Total orders/customers/sales/profit/AOV/margin; last 12 months with MoM growth; order-level sales, profit and AOV by ship mode |
+| `02_regional_performance.sql` | 3 | Sales and profit by region; `RANK`/`DENSE_RANK`/`NTILE` by sales and profit; last 6 months of regional sales |
+| `03_product_performance.sql` | 4 | Category sales/profit/margin; top 15 products; products with negative total profit; average discount and margin by category |
+| `04_customer_analysis.sql` | 4 | Segment totals and per-customer averages; customer-level historic CLV by segment; top 10 customers; customers whose last Completed order was more than 90 days before the latest Completed order |
+| `05_shipping_analysis.sql` | 4 | Ship mode sales/profit/AOV/shipping days; order counts by ship mode and status; slow shipments (>3 days) for Completed orders; min/avg/max shipping days by mode |
+| `06_advanced_queries.sql` | 5 | Running total of monthly sales; 3-month moving average; product rank within category; year-aware monthly cohort retention; order-size buckets |
 
----
-
-## 🛠️ Technologies Used
-
-- **SQL** (PostgreSQL dialect)
-- **Database Design**: Normalization, primary/foreign keys, CHECK constraints, generated columns
-- **Advanced SQL**: CTEs, window functions, ranking, running totals, moving averages, cohort analysis
-- **Python** (optional): pandas, numpy, matplotlib for further EDA
+All revenue, profit, customer, cohort and shipping-speed metrics exclude `Cancelled`, `Returned` and `Pending` orders unless a statement explicitly says "all statuses". The ship-mode/status table includes all orders and labels its value column `gross_item_value`, because it is not recognised revenue.
 
 ---
 
-## 📈 Example Insights You Can Generate
+## Verified findings (synthetic data)
 
-- Which region drives the most sales and profit?
-- What is the month-over-month sales growth rate?
-- Which products are losing money despite high sales volume?
-- Which customer segment has the highest lifetime value?
-- Which customers are at risk of churn (no order in 90+ days)?
-- Which shipping mode is most profitable vs. fastest?
-- What is the 3-month moving average of sales?
+These figures come from the executed result files in `results/`.
+
+**Headline KPIs — Completed orders only** (`results/01_sales_overview_01.csv`)
+
+- 541 orders from 71 customers generated **$96,412.82** of sales and **$11,535.72** of profit — a **11.96%** margin.
+- Average order value is **$178.21**.
+
+**Regions** (`results/02_regional_performance_01.csv`)
+
+- **West** is the largest region by sales ($32,505.93) and profit ($4,064.30).
+- **South** has the highest margin (14.25%) while **North** has the highest AOV ($222.70) and the lowest margin (9.70%).
+
+**Products** (`results/03_product_performance_02.csv`, `_03.csv`)
+
+- **Technology** leads sales ($44,657.09) but at a 7.75% margin; **Office Supplies** earns the best margin (34.86%).
+- The three loss-making products are **Conference Table** (−$603.72), **Portable SSD 1TB** (−$449.44) and **USB-C Docking Station** (−$207.19). Conference Table is the #2 product by sales, so high revenue does not imply healthy profit.
+- **Laser Printer** is the top product by sales ($10,549.57, 6.69% margin).
+
+**Customers** (`results/04_customer_analysis_01.csv`, `_02.csv`, `_04.csv`)
+
+- **Consumer** is the largest segment (43 customers, $53,828.96 sales). **Home Office** has the highest average historic customer value at **$1,590.45**, ahead of Corporate ($1,493.01) and Consumer ($1,251.84).
+- **34 of 71** active customers have gone more than 90 days since their last Completed order, measured against the latest Completed order date in the dataset (2024-12-28, not today's date).
+
+**Shipping** (`results/05_shipping_analysis_01.csv`, `_04.csv`)
+
+- **Same Day** is fastest (average 0.13 days; a few orders in the synthetic data are deliberately overridden to slow dispatch) but has the lowest AOV ($144.11). **First Class** has the highest AOV ($189.85).
+- **Standard Class** carries most orders (289) and sales ($52,811.00).
 
 ---
 
-## 👤 Author
+## Verification
 
-**Alireza** — Data Analyst / SQL Enthusiast
-
-GitHub: [github.com/alirezz2030](https://github.com/alirezz2030)  
-LinkedIn: [linkedin.com/in/narimannamjo](https://www.linkedin.com/in/narimannamjo)
+`python scripts/run_analysis.py` completed with **23 of 23 statements returning rows without error** on PostgreSQL 16.4. Row counts and output file names for every statement are in [`results/verification.md`](results/verification.md).
 
 ---
 
-## 🔗 Share
+## Limitations
 
-If you found this project useful, feel free to share it:
-
-[![Share on LinkedIn](https://img.shields.io/badge/Share%20on-LinkedIn-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/shareArticle?mini=true&url=https://github.com/alirezz2030/sql-sales-analysis&title=SQL%20Sales%20Analysis&summary=An%20end-to-end%20SQL-based%20sales%20data%20analysis%20portfolio%20project%20with%20DDL%2C%20sample%20data%2C%20and%206%20analytical%20query%20modules.&source=https://github.com/alirezz2030)
+- The data is synthetic and small; findings describe this generated dataset, not a real market.
+- CLV is historical realised sales per customer, not a forward-looking prediction.
+- "At-risk" is relative to the last Completed order date in the data, so the dataset behaves like a snapshot rather than a live dashboard.
+- Shipping days are calendar days between `order_date` and `ship_date`; there is no carrier scan data, delivery-date estimate, return reason or marketing spend.
+- Discount and unit cost are generator inputs, so margin results are only as meaningful as those assumptions.
+- No `psql`-based automated test suite is included; `scripts/run_analysis.py` is the repeatable verification runner.
 
 ---
 
-## 📄 License
+## Author
 
-This project is open-source and available under the **MIT License**.
+**Alireza** — [github.com/alirezz2030](https://github.com/alirezz2030) · [linkedin.com/in/narimannamjo](https://www.linkedin.com/in/narimannamjo)
+
+Released under the [MIT License](LICENSE).

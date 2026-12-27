@@ -1,0 +1,35 @@
+customer_id,customer_name,email,segment,last_order_date,days_since_last_order
+42,Nina Nguyen,nina.nguyen42@example.com,Consumer,2023-01-02,726
+33,Michael Muller,michael.muller33@example.com,Consumer,2023-02-11,686
+43,Thomas Sato,thomas.sato43@example.com,Consumer,2023-03-25,644
+8,Emma Williams,emma.williams8@example.com,Consumer,2023-05-02,606
+67,Thomas Khan,thomas.khan67@example.com,Consumer,2023-05-05,603
+12,Sarah Johnson,sarah.johnson12@example.com,Consumer,2023-05-11,597
+10,Amy Lopez,amy.lopez10@example.com,Home Office,2023-06-03,574
+11,Carlos Rodriguez,carlos.rodriguez11@example.com,Consumer,2023-07-13,534
+62,Laura Sato,laura.sato62@example.com,Home Office,2023-07-20,527
+9,Michael Silva,michael.silva9@example.com,Consumer,2023-08-09,507
+71,Sam Silva,sam.silva71@example.com,Consumer,2023-09-06,479
+44,Grace Garcia,grace.garcia44@example.com,Consumer,2023-10-07,448
+16,Priya Chen,priya.chen16@example.com,Consumer,2024-01-07,356
+21,Victor Thomas,victor.thomas21@example.com,Consumer,2024-03-11,292
+3,Ana Ruiz,ana.ruiz3@example.com,Consumer,2024-04-11,261
+60,Sarah Brown,sarah.brown60@example.com,Consumer,2024-05-04,238
+31,Sofia Johnson,sofia.johnson31@example.com,Corporate,2024-05-20,222
+64,Priya Kim,priya.kim64@example.com,Home Office,2024-05-24,218
+29,Linda Lopez,linda.lopez29@example.com,Consumer,2024-05-26,216
+55,Sofia Lee,sofia.lee55@example.com,Consumer,2024-06-06,205
+14,Laura Muller,laura.muller14@example.com,Consumer,2024-06-14,197
+1,Maria Garcia,maria.garcia1@example.com,Corporate,2024-06-15,196
+47,Sam Okafor,sam.okafor47@example.com,Corporate,2024-06-28,183
+54,David Chen,david.chen54@example.com,Corporate,2024-07-01,180
+30,David Rodriguez,david.rodriguez30@example.com,Corporate,2024-07-11,170
+25,Maria Wilson,maria.wilson25@example.com,Consumer,2024-07-28,153
+72,Elena Lopez,elena.lopez72@example.com,Consumer,2024-08-06,144
+19,Thomas Rossi,thomas.rossi19@example.com,Consumer,2024-09-02,117
+6,David Wilson,david.wilson6@example.com,Corporate,2024-09-12,107
+48,Elena Khan,elena.khan48@example.com,Consumer,2024-09-14,105
+17,Omar Lee,omar.lee17@example.com,Consumer,2024-09-17,102
+36,Sarah Lee,sarah.lee36@example.com,Corporate,2024-09-18,101
+39,Kevin Adams,kevin.adams39@example.com,Corporate,2024-09-22,97
+24,Elena Sato,elena.sato24@example.com,Corporate,2024-09-26,93

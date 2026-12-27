@@ -1,0 +1,31 @@
+category,product_id,product_name,product_sales,product_profit,category_sales_rank
+Furniture,113,Conference Table,9562.28,-603.72,1
+Furniture,123,Standing Desk Converter,7475.00,587.00,2
+Furniture,105,Sierra Collection Bookcase,5156.69,568.69,3
+Furniture,110,Mesh Office Chair,5112.28,756.28,4
+Furniture,116,Filing Cabinet,3834.69,610.69,5
+Furniture,120,Ergonomic Footrest,1868.67,338.66,6
+Furniture,129,"Bookshelf, 5-Shelf",1772.79,166.79,7
+Furniture,106,Round Stool,1115.70,123.68,8
+Office Supplies,130,Desktop Organizer,3546.39,1154.39,1
+Office Supplies,104,International Paper Ream,2146.56,717.76,2
+Office Supplies,126,Magazine File Box,1714.11,557.71,3
+Office Supplies,119,Desktop Stapler,1693.57,599.17,4
+Office Supplies,114,Gel Pens (12-pack),1653.25,664.45,5
+Office Supplies,111,Heavy-Duty Binder,1168.62,378.67,6
+Office Supplies,107,Stainless Scissors,1115.81,407.41,7
+Office Supplies,124,Hardcover Notebook,869.06,309.06,8
+Office Supplies,117,Self-Adhesive Labels,737.78,278.98,9
+Office Supplies,121,Packaging Tape,659.20,246.65,10
+Office Supplies,101,Staple Charge Envelopes,553.28,213.28,11
+Technology,102,Laser Printer,10549.57,705.56,1
+Technology,115,24-inch Monitor,6906.11,756.10,2
+Technology,112,External Hard Drive,5213.53,557.53,3
+Technology,122,Wi-Fi Router,5205.87,732.87,4
+Technology,128,Portable SSD 1TB,5160.57,-449.44,5
+Technology,127,HD Webcam,2880.06,315.06,6
+Technology,108,USB-C Docking Station,2775.82,-207.19,7
+Technology,118,Compact Keyboard,2129.57,367.04,8
+Technology,125,Noise-Cancelling Headset,1946.64,218.64,9
+Technology,109,Wireless Mouse,1478.10,323.10,10
+Technology,103,Small Storage Cube,411.25,140.85,11

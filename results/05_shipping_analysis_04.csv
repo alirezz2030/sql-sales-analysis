@@ -1,0 +1,5 @@
+ship_mode,avg_shipping_days,min_shipping_days,max_shipping_days,total_orders
+Same Day,0.13,0,6,46
+First Class,2.30,1,7,87
+Second Class,3.10,2,7,119
+Standard Class,5.11,3,7,289

@@ -1,0 +1,11 @@
+customer_id,customer_name,email,segment,region_name,total_orders,total_sales,total_profit,last_order_date
+66,Nina Okafor,nina.okafor66@example.com,Consumer,South,16,4837.71,511.41,2024-12-15
+19,Thomas Rossi,thomas.rossi19@example.com,Consumer,North,12,4100.06,374.26,2024-09-02
+6,David Wilson,david.wilson6@example.com,Corporate,West,11,3227.85,156.79,2024-09-12
+18,Nina Patel,nina.patel18@example.com,Home Office,West,17,3091.25,369.10,2024-12-22
+17,Omar Lee,omar.lee17@example.com,Consumer,East,16,2902.68,432.88,2024-09-17
+49,Maria Rodriguez,maria.rodriguez49@example.com,Consumer,North,15,2844.32,57.29,2024-12-15
+68,Grace Wilson,grace.wilson68@example.com,Consumer,South,9,2767.54,369.99,2024-12-13
+63,Kevin Garcia,kevin.garcia63@example.com,Consumer,West,11,2492.59,181.14,2024-11-27
+57,Michael Rossi,michael.rossi57@example.com,Consumer,North,7,2472.21,296.01,2024-12-22
+53,Linda Clark,linda.clark53@example.com,Corporate,West,11,2361.86,282.66,2024-12-11

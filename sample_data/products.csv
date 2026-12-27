@@ -1,0 +1,31 @@
+product_id,product_name,category,sub_category,unit_price,cost
+101,Staple Charge Envelopes,Office Supplies,Envelopes,2.99,1.70
+102,Laser Printer,Technology,Printers,249.99,214.00
+103,Small Storage Cube,Technology,Storage,8.99,5.20
+104,International Paper Ream,Office Supplies,Paper,12.99,7.60
+105,Sierra Collection Bookcase,Furniture,Bookcases,179.99,148.00
+106,Round Stool,Furniture,Chairs,39.99,31.00
+107,Stainless Scissors,Office Supplies,Supplies,7.99,4.60
+108,USB-C Docking Station,Technology,Accessories,159.99,157.00
+109,Wireless Mouse,Technology,Accessories,24.99,17.50
+110,Mesh Office Chair,Furniture,Chairs,249.99,198.00
+111,Heavy-Duty Binder,Office Supplies,Binders,4.99,3.05
+112,External Hard Drive,Technology,Storage,119.99,97.00
+113,Conference Table,Furniture,Tables,449.99,442.00
+114,Gel Pens (12-pack),Office Supplies,Supplies,8.99,4.80
+115,24-inch Monitor,Technology,Monitors,189.99,150.00
+116,Filing Cabinet,Furniture,Storage,129.99,104.00
+117,Self-Adhesive Labels,Office Supplies,Labels,6.50,3.70
+118,Compact Keyboard,Technology,Accessories,49.99,37.50
+119,Desktop Stapler,Office Supplies,Supplies,11.99,7.20
+120,Ergonomic Footrest,Furniture,Accessories,59.99,45.00
+121,Packaging Tape,Office Supplies,Supplies,3.25,1.85
+122,Wi-Fi Router,Technology,Networking,89.99,71.00
+123,Standing Desk Converter,Furniture,Tables,299.00,246.00
+124,Hardcover Notebook,Office Supplies,Paper,5.49,3.20
+125,Noise-Cancelling Headset,Technology,Accessories,59.99,48.00
+126,Magazine File Box,Office Supplies,Storage,15.99,9.80
+127,HD Webcam,Technology,Accessories,69.99,57.00
+128,Portable SSD 1TB,Technology,Storage,129.99,127.50
+129,"Bookshelf, 5-Shelf",Furniture,Bookcases,89.99,73.00
+130,Desktop Organizer,Office Supplies,Storage,18.99,11.50

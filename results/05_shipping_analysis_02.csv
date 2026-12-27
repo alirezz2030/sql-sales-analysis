@@ -1,0 +1,15 @@
+ship_mode,order_status,order_count,gross_item_value
+First Class,Completed,87,16516.82
+First Class,Returned,4,362.13
+First Class,Cancelled,3,326.23
+First Class,Pending,3,169.51
+Same Day,Completed,46,6629.16
+Same Day,Cancelled,2,128.37
+Second Class,Completed,119,20455.84
+Second Class,Cancelled,8,1227.93
+Second Class,Returned,7,1292.59
+Second Class,Pending,3,502.49
+Standard Class,Completed,289,52811.00
+Standard Class,Cancelled,16,2087.37
+Standard Class,Returned,8,1941.36
+Standard Class,Pending,5,883.82

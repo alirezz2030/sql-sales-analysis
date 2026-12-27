@@ -1,0 +1,16 @@
+product_id,product_name,category,sub_category,total_quantity_sold,total_sales,total_profit,profit_margin_pct,sales_rank
+102,Laser Printer,Technology,Printers,46,10549.57,705.56,6.69,1
+113,Conference Table,Furniture,Tables,23,9562.28,-603.72,-6.31,2
+123,Standing Desk Converter,Furniture,Tables,28,7475.00,587.00,7.85,3
+115,24-inch Monitor,Technology,Monitors,41,6906.11,756.10,10.95,4
+112,External Hard Drive,Technology,Storage,48,5213.53,557.53,10.69,5
+122,Wi-Fi Router,Technology,Networking,63,5205.87,732.87,14.08,6
+128,Portable SSD 1TB,Technology,Storage,44,5160.57,-449.44,-8.71,7
+105,Sierra Collection Bookcase,Furniture,Bookcases,31,5156.69,568.69,11.03,8
+110,Mesh Office Chair,Furniture,Chairs,22,5112.28,756.28,14.79,9
+116,Filing Cabinet,Furniture,Storage,31,3834.69,610.69,15.93,10
+130,Desktop Organizer,Office Supplies,Storage,208,3546.39,1154.39,32.55,11
+127,HD Webcam,Technology,Accessories,45,2880.06,315.06,10.94,12
+108,USB-C Docking Station,Technology,Accessories,19,2775.82,-207.19,-7.46,13
+104,International Paper Ream,Office Supplies,Paper,188,2146.56,717.76,33.44,14
+118,Compact Keyboard,Technology,Accessories,47,2129.57,367.04,17.24,15

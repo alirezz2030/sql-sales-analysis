@@ -1,0 +1,4 @@
+product_id,product_name,category,sub_category,total_quantity_sold,total_sales,total_profit,avg_discount_pct
+113,Conference Table,Furniture,Tables,23,9562.28,-603.72,6.43
+128,Portable SSD 1TB,Technology,Storage,44,5160.57,-449.44,11.09
+108,USB-C Docking Station,Technology,Accessories,19,2775.82,-207.19,9.23

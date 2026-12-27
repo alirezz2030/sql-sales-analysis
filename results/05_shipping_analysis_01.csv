@@ -1,0 +1,5 @@
+ship_mode,total_orders,total_sales,total_profit,avg_shipping_days,avg_order_value
+Standard Class,289,52811.00,6806.85,5.11,182.74
+Second Class,119,20455.84,2141.55,3.10,171.90
+First Class,87,16516.82,1758.76,2.30,189.85
+Same Day,46,6629.16,828.56,0.13,144.11

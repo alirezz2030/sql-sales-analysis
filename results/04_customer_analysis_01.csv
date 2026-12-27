@@ -1,0 +1,4 @@
+segment,total_customers,total_orders,total_sales,total_profit,avg_order_value,avg_sales_per_customer
+Consumer,43,305,53828.96,6204.90,176.49,1251.84
+Corporate,20,172,29860.29,4129.66,173.61,1493.01
+Home Office,8,64,12723.57,1201.16,198.81,1590.45

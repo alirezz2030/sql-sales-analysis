@@ -1,0 +1,21 @@
+order_id,customer_id,customer_name,order_date,ship_date,shipping_days,ship_mode,order_sales
+1356,45,Victor Kim,2023-05-02,2023-05-09,7,Standard Class,861.71
+1119,66,Nina Okafor,2024-07-28,2024-08-04,7,Standard Class,668.56
+1056,16,Priya Chen,2023-02-02,2023-02-09,7,Standard Class,628.88
+1123,28,Robert Silva,2024-12-12,2024-12-19,7,Standard Class,599.46
+1244,70,Hannah Williams,2024-07-08,2024-07-15,7,Standard Class,562.47
+1112,7,Sofia Martinez,2023-12-14,2023-12-21,7,Standard Class,561.45
+1372,30,David Rodriguez,2024-05-25,2024-06-01,7,Standard Class,512.97
+1306,53,Linda Clark,2024-11-23,2024-11-30,7,Standard Class,467.93
+1012,15,Kevin Clark,2024-12-24,2024-12-31,7,Standard Class,435.97
+1344,55,Sofia Lee,2024-03-22,2024-03-29,7,Standard Class,424.98
+1376,68,Grace Wilson,2023-12-10,2023-12-17,7,Standard Class,379.98
+1506,9,Michael Silva,2023-06-12,2023-06-19,7,Standard Class,366.95
+1432,14,Laura Muller,2024-04-05,2024-04-12,7,First Class,341.97
+1115,46,Hannah Ruiz,2023-10-15,2023-10-22,7,Standard Class,326.72
+1526,65,Omar Ruiz,2023-08-27,2023-09-03,7,Standard Class,313.22
+1061,54,David Chen,2023-02-15,2023-02-22,7,Standard Class,310.96
+1124,17,Omar Lee,2024-09-17,2024-09-24,7,Standard Class,265.46
+1570,49,Maria Rodriguez,2023-02-24,2023-03-03,7,Standard Class,254.15
+1283,6,David Wilson,2024-02-25,2024-03-03,7,Standard Class,246.98
+1439,9,Michael Silva,2023-05-07,2023-05-14,7,Standard Class,243.98

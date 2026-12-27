@@ -1,0 +1,4 @@
+category,total_orders,unique_products,total_sales,total_profit,avg_category_sales_per_order,profit_margin_pct
+Technology,282,11,44657.09,3460.12,158.36,7.75
+Furniture,147,8,35898.10,2548.07,244.20,7.10
+Office Supplies,381,11,15857.63,5527.53,41.62,34.86

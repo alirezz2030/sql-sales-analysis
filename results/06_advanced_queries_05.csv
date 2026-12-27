@@ -1,0 +1,4 @@
+order_size_bucket,order_count,avg_order_value,total_sales
+Small (< $100),274,42.06,11523.93
+Medium ($100 to < $500),220,230.81,50777.55
+Large (>= $500),47,725.77,34111.34
