@@ -1,5 +1,7 @@
 # SQL Sales Analysis
 
+> **Real-data companion:** For PostgreSQL analytics on a real marketplace, see **[Olist SQL Analysis](https://github.com/alirezz2030/olist-sql-analysis)** — 550,759 rows from the Olist Brazilian e-commerce dataset, 25 queries and an index benchmark. The project below is an earlier, synthetic-data SQL portfolio piece.
+
 A PostgreSQL portfolio project that models a small sales database and answers 23 business questions with joins, CTEs, window functions and cohort analysis.
 
 Every SQL file in this repository was executed end to end against PostgreSQL 16.4. The result sets in [`results/`](results/) are the unedited outputs, and [`results/verification.md`](results/verification.md) records the run.
@@ -132,13 +134,26 @@ These figures come from the executed result files in `results/`.
 
 **Customers** (`results/04_customer_analysis_01.csv`, `_02.csv`, `_04.csv`)
 
-- **Consumer** is the largest segment (43 customers, $53,828.96 sales). **Home Office** has the highest average historic customer value at **$1,590.45**, ahead of Corporate ($1,493.01) and Consumer ($1,251.84).
+- **Consumer** is the largest segment (43 customers, $53,828.96 sales). **Home Office** has the highest average historic customer value at **$1,590.45**, ahead of Corporate ($1,493.01) and Consumer ($1,251.84) — but it rests on only **8 customers** (see [Limitations](#limitations)).
 - **34 of 71** active customers have gone more than 90 days since their last Completed order, measured against the latest Completed order date in the dataset (2024-12-28, not today's date).
 
 **Shipping** (`results/05_shipping_analysis_01.csv`, `_04.csv`)
 
 - **Same Day** is fastest (average 0.13 days; a few orders in the synthetic data are deliberately overridden to slow dispatch) but has the lowest AOV ($144.11). **First Class** has the highest AOV ($189.85).
 - **Standard Class** carries most orders (289) and sales ($52,811.00).
+
+---
+
+## Recommendations
+
+These three actions follow from the verified results above. Because the dataset is synthetic, treat them as illustrative priorities for a real sales team rather than statistical or causal findings.
+
+1. **Review pricing and unit cost on the three loss-making products.** **Conference Table** (−$603.72 on $9,562.28 sales, −6.31% margin), **Portable SSD 1TB** (−$449.44 on $5,160.57 sales, −8.71% margin) and **USB-C Docking Station** (−$207.19) lose **$1,260.35 combined** (`results/03_product_performance_03.csv`). Conference Table is the **#2 product by sales**, so this is not a niche SKU problem. Audit list price, unit cost and discounting on all three; test price increases or discount caps where margin is negative, and renegotiate cost or delist only if the unit economics cannot be fixed.
+   - **Track:** profit, margin and average discount per product (Q3 product queries) after any change.
+2. **Protect margin in Technology and Furniture, and lean into Office Supplies.** **Office Supplies earns a 34.86% margin** ($5,527.53 profit on $15,857.63 sales), versus **7.75%** for Technology ($3,460.12 on $44,657.09) and **7.10%** for Furniture ($2,548.07 on $35,898.10) (`results/03_product_performance_01.csv`, `_04.csv`). Average discounts are similar across the three categories (9.04%, 9.66% and 8.71%), so the margin gap points to price/cost structure rather than discounting alone. Review supplier costs and price floors in Technology and Furniture, and feature Office Supplies in bundles and cross-sell.
+   - **Track:** category margin and sales mix (Q3 category summary) monthly.
+3. **Run a win-back campaign for dormant customers.** **34 of 71 active customers (48%)** have gone more than 90 days since their last Completed order as of the dataset's latest order date, 2024-12-28 (`results/04_customer_analysis_04.csv`). Prioritise the higher-value names on the at-risk list, segment the outreach by past purchase history, and measure reactivation against a control group.
+   - **Track:** reactivation rate and revenue from the at-risk cohort; remember the 90-day flag is relative to the dataset snapshot, not today.
 
 ---
 
@@ -151,6 +166,7 @@ These figures come from the executed result files in `results/`.
 ## Limitations
 
 - The data is synthetic and small; findings describe this generated dataset, not a real market.
+- **Home Office's "highest" average historic customer value ($1,590.45) rests on only 8 customers** (versus 20 Corporate and 43 Consumer), so that ranking is a small-sample result, not a reliable segment conclusion.
 - CLV is historical realised sales per customer, not a forward-looking prediction.
 - "At-risk" is relative to the last Completed order date in the data, so the dataset behaves like a snapshot rather than a live dashboard.
 - Shipping days are calendar days between `order_date` and `ship_date`; there is no carrier scan data, delivery-date estimate, return reason or marketing spend.
